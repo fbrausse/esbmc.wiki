@@ -1,18 +1,19 @@
 
 # SMT
+- model: `--smt-model` `--output`
 - tnode: `--tuple-node-flattener`
 - tsym : `--tuple-sym-flattener`
-- model: `--smt-model` `--output`
+- af: `--array-flattener`
 
-| Option | CMake | tuple | array | fp | tnode | tsym | model |
-|--------|-------|-------|-------|----|-------|------|-------|
-|`[--z3]`|`ENABLE_Z3` `Z3_DIR` *`OS_Z3_LIBS`* `LIBGOMP_LIB`|yes|yes|yes|bug|bug|yes|
+| Option | CMake | tuple | array | fp | model | af | tnode:af? | tsym:af? |
+|--------|-------|-------|-------|----|-------|----|-----------|----------|
+|`[--z3]`|`ENABLE_Z3` `Z3_DIR` *`OS_Z3_LIBS`* `LIBGOMP_LIB`|yes|yes|yes|yes|bug|bug yes|bug bug|
 |`--yices`|`ENABLE_YICES` `Yices_DIR`|yes|yes|yes|
 |`--cvc` |`ENABLE_CVC4` `CVC4_DIR`|no|yes|yes|
 |`--bitwuzla`|`ENABLE_BITWUZLA` `Bitwuzla_DIR`|no|yes|yes|
 |`--boolector`|`ENABLE_BOOLECTOR` `Boolector_DIR`|no|yes|yes|
 |`--mathsat`|`ENABLE_MATHSAT` `Mathsat_DIR`|no|yes|yes|
-|`--smtlib` `--smtlib-solver-prog`|*`OS_FLEX_SMTLIB_FLAGS`*|no|yes|yes|||no|
+|`--smtlib` `--smtlib-solver-prog`|*`OS_FLEX_SMTLIB_FLAGS`*|no|yes|yes|no|
 
 # SAT
 - bitblast interface: no tuple, no array, no fp
